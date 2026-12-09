@@ -163,8 +163,8 @@ function SiteFooter() {
         <div className="footer-contact">
           <span className="eyebrow">Get in touch</span>
           <address>Market Yard, Pune, Maharashtra 411037</address>
-          <a href="tel:+912040012345">+91 20 4001 2345</a>
-          <a href="mailto:hello@prakrutorganics.in">hello@prakrutorganics.in</a>
+          <a href={`tel:${business.phone}`}>{business.phone}</a>
+          <a href={`mailto:${business.email}`}>{business.email}</a>
           <a
             href="https://maps.google.com/?q=Market+Yard+Pune"
             target="_blank"
