@@ -5,7 +5,10 @@ type Web3FormsResponse = {
   message?: string;
 };
 
-const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
+// Web3Forms browser access keys are intended to be included in client-side forms.
+const accessKey =
+  (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined) ||
+  "dbfe0aa7-583a-45e8-8c2f-b77c89a0f6bb";
 
 export async function submitInquiryToWeb3Forms(data: FormData) {
   if (!accessKey) {
