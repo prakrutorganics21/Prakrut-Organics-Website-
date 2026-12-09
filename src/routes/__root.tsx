@@ -20,7 +20,9 @@ function NotFoundComponent() {
         <title>Page not found | Red Root Garlic</title>
         <meta name="robots" content="noindex" />
         <span className="eyebrow">Error 404</span>
-        <h1 className="mt-4 text-5xl [font-family:var(--font-display)]">Page not found</h1>
+        <h1 className="mt-4 text-5xl [color:var(--heading-color)] [font-family:var(--font-display)]">
+          Page not found
+        </h1>
         <p className="mt-2 text-sm text-muted-foreground">
           The page you're looking for doesn't exist or has been moved.
         </p>
@@ -116,7 +118,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Source+Sans+3:wght@400..800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&family=Fraunces:opsz,wght@9..144,500..700&display=swap",
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon", sizes: "16x16 32x32 48x48 64x64" },
     ],

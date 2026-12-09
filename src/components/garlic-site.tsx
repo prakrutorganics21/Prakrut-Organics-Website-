@@ -5,7 +5,15 @@ import { GarlicJourneyHero } from "./garlic-journey/GarlicJourneyHero";
 import { GarlicSeparation, journeySteps } from "./garlic-separation";
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useMatchRoute, useSearch } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, Menu, MessageCircle, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  Menu,
+  X,
+} from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import {
   DropdownMenu,
@@ -15,6 +23,12 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { business, whatsappUrl } from "@/lib/business";
 import { Button } from "@/components/ui/button";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselDots,
+  CarouselItem,
+} from "@/components/ui/carousel";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -146,11 +160,32 @@ function SiteFooter() {
           <Link to="/blogs">Journal</Link>
           <Link to="/contact">Bulk inquiry</Link>
         </div>
+        <div className="footer-contact">
+          <span className="eyebrow">Get in touch</span>
+          <address>Market Yard, Pune, Maharashtra 411037</address>
+          <a href="tel:+912040012345">+91 20 4001 2345</a>
+          <a href="mailto:hello@prakrutorganics.in">hello@prakrutorganics.in</a>
+          <a
+            href="https://maps.google.com/?q=Market+Yard+Pune"
+            target="_blank"
+            rel="noreferrer"
+          >
+            View map location ↗
+          </a>
+        </div>
       </div>
       <div className="footer-bottom wrap">
         <span>© {new Date().getFullYear()} Prakrut Organics</span>
       </div>
     </footer>
+  );
+}
+
+function WhatsAppIcon() {
+  return (
+    <svg viewBox="0 0 448 512" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32 101.5 32 1.9 131.6 1.9 254c0 39.2 10.3 77.5 29.9 111.2L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 222-99.6 222-222 0-59.3-23.1-115.1-65-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.5-28.2-63.7-28.2-98.9 0-102.5 83.5-186 186.1-186 49.7 0 96.4 19.4 131.5 54.6 35.1 35.1 54.4 81.9 54.4 131.6 0 102.6-83.5 186.1-186.1 186.1zm101.8-139.9c-5.6-2.8-33.1-16.3-38.2-18.1-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18.1-17.6 21.8c-3.2 3.7-6.5 4.2-12.1 1.4-5.6-2.8-23.5-8.7-44.7-27.7-16.5-14.7-27.7-32.9-30.9-38.5-3.2-5.6-.3-8.6 2.4-11.4 2.5-2.5 5.6-6.5 8.4-9.7 2.8-3.2 3.7-5.6 5.6-9.3 1.9-3.7.9-7-0.5-9.8-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-7-.2-10.7-.2s-9.8 1.4-14.9 7c-5.1 5.6-19.5 19.1-19.5 46.5s20 54 22.7 57.7c2.8 3.7 39.3 60 95.3 84.2 13.3 5.7 23.7 9.1 31.8 11.6 13.4 4.3 25.6 3.7 35.2 2.2 10.7-1.6 33.1-13.5 37.8-26.6 4.7-13.1 4.7-24.3 3.2-26.6-1.3-2.4-5-3.8-10.6-6.6z" />
+    </svg>
   );
 }
 
@@ -229,17 +264,75 @@ function JourneyTimeline() {
     <section className="journey-section section-pad garlic-background">
       <div className="wrap">
         <SectionHeading title="From Bulb to Business" />
-        <GarlicSeparation />
-        <ol className="journey-steps">
-          {journeySteps.map((step, index) => (
-            <li key={step}>
-              <span className="journey-number" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span>{step}</span>
-            </li>
-          ))}
-        </ol>
+        <div className="journey-content">
+          <ol className="journey-steps">
+            {journeySteps.map((step, index) => (
+              <li key={step}>
+                <span className="journey-number" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
+          <GarlicSeparation />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const facilitySlides = [
+  {
+    image: galleryItems[3].image,
+    title: "Inside the processing line",
+    link: "Explore our process",
+    to: "/processing",
+  },
+  {
+    image: galleryItems[4].image,
+    title: "Quality checks and documentation",
+    link: "Our quality approach",
+    to: "/quality",
+  },
+] as const;
+
+function FacilityHighlights() {
+  const [active, setActive] = useState(0);
+  const slide = facilitySlides[active];
+  const move = (direction: number) =>
+    setActive((index) => (index + direction + facilitySlides.length) % facilitySlides.length);
+
+  return (
+    <section className="facility-highlights" aria-label="Processing and quality">
+      {facilitySlides.map(({ image, title }, index) => (
+        <img
+          key={title}
+          className="facility-highlight-image"
+          data-active={index === active}
+          src={image}
+          alt=""
+          width={1792}
+          height={1024}
+          loading="lazy"
+        />
+      ))}
+      <div className="wrap facility-highlights-inner">
+        <div className="facility-highlight-copy" aria-live="polite">
+          <h2>{slide.title}</h2>
+          <ActionLink to={slide.to}>{slide.link}</ActionLink>
+        </div>
+        <div className="facility-highlight-controls">
+          <button type="button" aria-label="Previous highlight" onClick={() => move(-1)}>
+            <ArrowLeft aria-hidden="true" />
+          </button>
+          <button type="button" aria-label="Next highlight" onClick={() => move(1)}>
+            <ArrowRight aria-hidden="true" />
+          </button>
+          <span>
+            {String(active + 1).padStart(2, "0")} / {String(facilitySlides.length).padStart(2, "0")}
+          </span>
+        </div>
       </div>
     </section>
   );
@@ -306,7 +399,6 @@ function HomePage() {
           </div>
         </section>
         <PackagingFinder />
-        <JourneyTimeline />
         <section className="difference-section section-pad">
           <div className="wrap difference-grid">
             <div className="difference-title">
@@ -331,54 +423,39 @@ function HomePage() {
             </div>
           </div>
         </section>
-        <section className="infrastructure-section">
-          <img
-            src={galleryItems[3].image}
-            alt="Specialised machinery separating garlic bulbs"
-            width={1792}
-            height={1024}
-            loading="lazy"
-          />
-          <div className="infrastructure-copy">
-            <h2>Inside the processing line</h2>
-            <ActionLink to="/processing">Explore our process</ActionLink>
-          </div>
-        </section>
+        <JourneyTimeline />
+        <FacilityHighlights />
         <section className="industry-section section-pad garlic-background">
           <div className="wrap">
-            <SectionHeading title="Who we serve" />
-            <div className="industry-grid">
-              <IndustryTiles />
-            </div>
+            <Carousel
+              aria-label="Industries we serve"
+              autoplayDelay={4500}
+              opts={{
+                align: "start",
+                loop: true,
+                breakpoints: {
+                  "(min-width: 40rem)": { slidesToScroll: 2 },
+                  "(min-width: 64rem)": { slidesToScroll: 3 },
+                  "(prefers-reduced-motion: reduce)": { duration: 0 },
+                },
+              }}
+            >
+              <SectionHeading title="Who we serve" />
+              <CarouselContent className="touch-pan-y">
+                {industries.map((industry) => (
+                  <CarouselItem
+                    key={industry.name}
+                    className="basis-full sm:basis-1/2 lg:basis-1/3"
+                  >
+                    <IndustryTile industry={industry} />
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselDots />
+            </Carousel>
           </div>
         </section>
-        <section className="quality-band">
-          <img
-            src={galleryItems[4].image}
-            alt="Garlic clove inspection"
-            width={1792}
-            height={1024}
-            loading="lazy"
-          />
-          <div>
-            <h2>Quality checks and documentation</h2>
-            <ActionLink to="/quality" variant="outline">
-              Our quality approach
-            </ActionLink>
-          </div>
-        </section>
-        <section className="gallery-preview section-pad garlic-background">
-          <div className="wrap">
-            <div className="section-heading-row">
-              <SectionHeading title="Gallery" />
-              <ActionLink to="/gallery" variant="outline">
-                Visit the gallery
-              </ActionLink>
-            </div>
-            <GalleryImages items={galleryItems} />
-          </div>
-        </section>
-        <section className="journal-section section-pad garlic-background">
+        <section className="journal-section section-pad">
           <div className="wrap">
             <div className="section-heading-row">
               <SectionHeading title="From the journal" />
@@ -394,7 +471,6 @@ function HomePage() {
           </div>
         </section>
         <FaqSection />
-        <InquiryBand />
       </main>
     </SiteFrame>
   );
@@ -520,7 +596,9 @@ function EditorialPage({ page }: { page: EditorialPageData }) {
         )}
         {page.label === "Industries we serve" && (
           <div className="wrap industry-page-grid">
-            <IndustryTiles />
+            {industries.map((industry) => (
+              <IndustryTile key={industry.name} industry={industry} />
+            ))}
           </div>
         )}
         {page.label === "Processing & technology" && (
@@ -555,14 +633,13 @@ function ProductsPage() {
         image={sitePhotos.packagingPhoto}
         alt="Garlic and unbranded packaging"
       />
-      <main className="section-pad garlic-background">
+      <main className="section-pad garlic-background products-catalog-page">
         <div className="wrap">
           <div className="product-grid">
             {productCatalog.map((product) => (
               <ProductTile key={product.slug} product={product} />
             ))}
           </div>
-          <InquiryBand />
         </div>
       </main>
     </SiteFrame>
@@ -702,10 +779,13 @@ function BlogDetailPage({ article }: { article: Article }) {
   );
 }
 
-function IndustryTiles() {
-  return industries.map(({ name, image, position }) => (
+function IndustryTile({
+  industry: { name, image, position },
+}: {
+  industry: (typeof industries)[number];
+}) {
+  return (
     <Link
-      key={name}
       to="/contact"
       search={{ industry: name }}
       className="industry-tile"
@@ -724,12 +804,12 @@ function IndustryTiles() {
         <ArrowUpRight aria-hidden="true" />
       </span>
     </Link>
-  ));
+  );
 }
 
 function FaqSection() {
   return (
-    <section className="section-pad garlic-background">
+    <section className="section-pad garlic-background homepage-faq">
       <div className="wrap faq-section">
         <h2>Frequently asked questions</h2>
         {faqs.map(({ question, answer }) => (
@@ -890,7 +970,7 @@ function SiteInquiryPopup({ homepage }: { homepage: boolean }) {
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
         >
-          <MessageCircle aria-hidden="true" />
+          <WhatsAppIcon />
         </a>
       ) : (
         <button
@@ -904,7 +984,7 @@ function SiteInquiryPopup({ homepage }: { homepage: boolean }) {
             setOpen(true);
           }}
         >
-          <MessageCircle aria-hidden="true" />
+          <WhatsAppIcon />
         </button>
       )}
       <Dialog open={open} onOpenChange={setOpen}>
