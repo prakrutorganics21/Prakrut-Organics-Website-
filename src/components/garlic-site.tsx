@@ -22,6 +22,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { business, whatsappUrl } from "@/lib/business";
+import { submitInquiryToWeb3Forms } from "@/lib/web3forms";
 import { Button } from "@/components/ui/button";
 import {
   Carousel,
@@ -1053,6 +1054,7 @@ function InquiryFields({
 }) {
   const fieldPrefix = useId();
   const [draft, setDraft] = useState("");
+  const [submissionStatus, setSubmissionStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const draftStatus = useRef<HTMLDivElement>(null);
   const requiredMarker = popup ? "" : " *";
 
@@ -1060,7 +1062,7 @@ function InquiryFields({
     if (popup && draft) draftStatus.current?.scrollIntoView({ block: "start" });
   }, [draft, popup]);
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const fields = [
@@ -1080,9 +1082,23 @@ function InquiryFields({
         .map(([label, key]) => `${label}: ${String(data.get(key) ?? "").trim() || "—"}`)
         .join("\n"),
     );
+    setSubmissionStatus("sending");
+    try {
+      await submitInquiryToWeb3Forms(data);
+      setSubmissionStatus("sent");
+    } catch {
+      setSubmissionStatus("error");
+    }
   };
   return (
-    <form className="inquiry-form" onSubmit={submit} onChange={() => setDraft("")}>
+    <form
+      className="inquiry-form"
+      onSubmit={submit}
+      onChange={() => {
+        setDraft("");
+        setSubmissionStatus("idle");
+      }}
+    >
       <div className="inquiry-form-fields">
         <div className="form-grid">
           <div className="form-field">
@@ -1229,9 +1245,17 @@ function InquiryFields({
             )}
           </div>
         )}
+        {submissionStatus === "sent" && (
+          <p className="form-status" role="status">Thank you — your inquiry has been sent.</p>
+        )}
+        {submissionStatus === "error" && (
+          <p className="form-status" role="alert">
+            We could not send the inquiry right now. Please try again or use the email link below.
+          </p>
+        )}
       </div>
-      <Button type="submit" size="lg" className="site-button">
-        {popup ? "Submit inquiry" : "Prepare inquiry"} <ArrowUpRight />
+      <Button type="submit" size="lg" className="site-button" disabled={submissionStatus === "sending"}>
+        {submissionStatus === "sending" ? "Sending…" : "Submit inquiry"} <ArrowUpRight />
       </Button>
     </form>
   );
