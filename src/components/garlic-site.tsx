@@ -1,5 +1,6 @@
 import { PackagingFinder } from "./packaging-finder";
 import prakrutLogo from "@/assets/prakrut-logo-transparent.webp";
+import garlicSectionArt from "@/assets/garlic-section-background.webp";
 import { GarlicJourneyHero } from "./garlic-journey/GarlicJourneyHero";
 import { GarlicSeparation, journeySteps } from "./garlic-separation";
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
@@ -249,7 +250,7 @@ function HomePage() {
     <SiteFrame homepage>
       <main>
         <GarlicJourneyHero />
-        <section id="story" className="story-section section-pad garlic-background">
+        <section id="story" className="story-section section-pad">
           <div className="wrap story-grid">
             <div className="story-photo-stack">
               <img
@@ -279,6 +280,14 @@ function HomePage() {
                 Discover our story
               </ActionLink>
             </div>
+            <img
+              className="story-artwork"
+              src={garlicSectionArt}
+              alt=""
+              width={800}
+              height={638}
+              loading="lazy"
+            />
           </div>
         </section>
         <section className="products-section section-pad garlic-background">
