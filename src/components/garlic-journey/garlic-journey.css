@@ -1,0 +1,183 @@
+﻿.garlic-journey {
+  position: relative;
+  color: var(--garlic-ivory);
+  background: var(--brand-film-ink);
+}
+
+.garlic-journey-stage {
+  --journey-position: 0;
+  --phase: 0;
+  --split: 0;
+  position: relative;
+  min-height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+  touch-action: pan-y;
+}
+
+.garlic-journey-film,
+.garlic-journey-scene,
+.garlic-journey-scrim,
+.garlic-journey-scene picture,
+.garlic-journey-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.garlic-journey-film { pointer-events: none; overflow: hidden; }
+.garlic-journey-scene { opacity: 0; transition: opacity 650ms ease; }
+.garlic-journey-scene[data-active="true"] { opacity: 1; z-index: 1; }
+.garlic-journey-photo {
+  object-fit: cover;
+  object-position: 65% center;
+  transform: scale(calc(1.035 + .045 * var(--phase))) translateX(calc(-1% * var(--phase)));
+}
+
+.garlic-journey-scene[data-scene="0"] .garlic-journey-photo { object-position: 60% 61%; }
+.garlic-journey-scene[data-scene="3"] .garlic-journey-photo { object-position: 70% 47%; }
+.garlic-journey-scrim {
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, #152411 1%, #152411ba 14%, #15241100 42%),
+    linear-gradient(90deg, #152411ed 1%, #152411be 32%, #15241130 67%, #1524110a 100%);
+}
+
+.garlic-journey-layout {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  grid-template-rows: 1fr auto;
+  padding-block: clamp(105px, 16vh, 160px) 26px;
+}
+.garlic-journey-copy { align-self: center; max-width: 650px; padding-bottom: clamp(32px, 8vh, 84px); }
+.garlic-journey-kicker { display: inline-flex; align-items: center; gap: 12px; color: var(--brand-gold-light); font-size: .9375rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+.garlic-journey-kicker::before { content: ""; width: 26px; height: 1px; background: currentColor; }
+.garlic-journey-title { margin: .26em 0 .17em; font-family: var(--font-display); font-weight: 600; font-size: clamp(3.5rem, 6.5vw, 6.75rem); line-height: .93; letter-spacing: -.035em; text-wrap: balance; }
+.garlic-journey-copy p { max-width: 435px; margin: 0; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); line-height: 1.55; color: #f5e6dd; }
+.garlic-journey-title, .garlic-journey-copy p { animation: garlic-journey-reveal 460ms both; }
+@keyframes garlic-journey-reveal { from { opacity: 0; transform: translateY(9px); clip-path: inset(0 0 18%); } to { opacity: 1; transform: none; clip-path: inset(0); } }
+.garlic-journey-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(20px, 4vh, 34px); }
+.garlic-journey-actions a { display: inline-grid; place-items: center; min-height: 46px; padding: 8px clamp(12px, 2vw, 24px); border: 1px solid #f7f8ef8a; background: #15241145; font-size: .9375rem; font-weight: 800; transition: background-color 160ms ease, color 160ms ease; }
+.garlic-journey-actions a:first-child { background: var(--garlic-burgundy); border-color: var(--garlic-burgundy); }
+.garlic-journey-actions a:hover { background: var(--garlic-ivory); color: var(--garlic-dark); }
+.garlic-journey .garlic-journey-actions a:focus-visible,
+.garlic-journey button:focus-visible { outline: 2px solid #f7f8ef; outline-offset: 3px; }
+
+.garlic-journey-controls { display: flex; align-items: center; gap: 16px; }
+.garlic-journey-controls button { min-height: 44px; cursor: pointer; color: inherit; font-size: .9375rem; }
+.garlic-journey-play { display: inline-flex; align-items: center; gap: 8px; }
+.garlic-journey-play svg { width: 15px; height: 15px; }
+.garlic-journey-skip { margin-inline-start: auto; text-decoration: underline; text-underline-offset: 4px; }
+
+.journey-prop { position: absolute; pointer-events: none; filter: drop-shadow(0 10px 9px #1c121b75); }
+.journey-crate { width: clamp(120px, 19vw, 290px); right: 12%; bottom: 18%; transform: translate(calc(-42px * var(--phase)), calc(18px - 18px * var(--phase))) rotate(-4deg); }
+.journey-truck { top: 56%; left: 52%; width: clamp(210px, 34vw, 520px); }
+.journey-unload { top: 64%; left: 71%; width: 12%; opacity: clamp(0, calc(4 * var(--vehicle-phase) - 2.88), 1); transform: translate(calc(-65px + 110px * var(--vehicle-phase)), calc(-30px + 30px * var(--vehicle-phase))); }
+.journey-belt { position: absolute; inset: 62% 9% auto 51%; height: 5rem; overflow: hidden; transform: rotate(-8deg); mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 84%, transparent); }
+.journey-cleaning-bulb { width: clamp(42px, 6.6vw, 118px); left: calc(8% + 22% * var(--offset)); transform: translateX(calc(140% * var(--phase))) rotate(calc(30deg * var(--phase))); filter: brightness(calc(.84 + .24 * var(--phase))) drop-shadow(0 6px 4px #24141985); }
+.journey-split { position: absolute; top: 56%; left: 73%; width: 145px; height: 130px; transform: translate(-50%, -50%); }
+.journey-whole { width: 100%; opacity: clamp(0, calc(1.45 - 2.4 * var(--split)), 1); transform: translate(calc(-80px + 80px * var(--phase)), calc(-30px + 30px * var(--phase))) rotate(calc(28deg * var(--phase))); }
+.journey-clove { width: 75px; max-width: none; top: 20px; left: 35px; opacity: clamp(0, calc(3 * var(--split) - .22), 1); transform: translate(calc(var(--split) * var(--spread)), calc(var(--split) * var(--split) * var(--drop))) rotate(calc(var(--split) * var(--turn))); }
+.journey-packing { position: absolute; left: 63%; top: 54%; width: 21%; height: 24%; }
+.journey-pack-clove { width: 28%; left: 3%; top: 8%; transform: translate(calc(335% * var(--phase)), calc(75% * var(--phase))) rotate(calc(26deg * var(--phase))); opacity: clamp(0, calc(2.9 - 3.5 * var(--phase)), 1); }
+.journey-pouch { width: 64%; right: -5%; top: 8%; transform: translate(calc(45% * var(--phase)), calc(11% * var(--phase))) rotate(6deg); opacity: clamp(0, calc(3 * var(--phase) - .7), 1); }
+
+@media (min-width: 768px) and (min-height: 640px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .garlic-journey { min-height: 430svh; }
+  .garlic-journey-stage { position: sticky; top: 0; }
+}
+
+@media (max-width: 767px) {
+  .garlic-journey-scene { transition-duration: 340ms; }
+  .journey-prop { filter: none; }
+  .garlic-journey-stage { min-height: 0; }
+  .garlic-journey-layout { min-height: max(690px, 100svh); padding-block: min(43svh, 315px) 14px; grid-template-rows: 1fr auto; }
+  .garlic-journey-copy { align-self: end; padding-bottom: 22px; }
+  .garlic-journey-title { font-size: clamp(2.37rem, 9.4vw, 4rem); }
+  .garlic-journey-copy p { font-size: 1.0625rem; }
+  .garlic-journey-kicker { font-size: .8125rem; }
+  .garlic-journey-photo { height: 62%; object-position: 72% 42%; transform: none; }
+  .garlic-journey-scene[data-scene="0"] .garlic-journey-photo { object-position: 50% 44%; }
+  .garlic-journey-scrim { background: linear-gradient(0deg, #152411 34%, #152411fc 43%, #1524119a 55%, #15241100 71%, #15241140 100%); }
+  .garlic-journey-actions { gap: 8px; margin-top: 16px; }
+  .garlic-journey-actions a { font-size: .9375rem; }
+  .journey-crate, .journey-unload, .journey-cleaning-bulb, .journey-pack-clove, .journey-delivery { display: none; }
+  .journey-truck { top: 35%; left: 35%; width: 55%; }
+  .journey-split { top: 30%; left: 53%; scale: .65; }
+  .journey-packing { top: 25%; left: 59%; width: 36%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garlic-journey *, .garlic-journey *::after { animation: none !important; transition: none !important; }
+  .garlic-journey-play { display: none; }
+  .garlic-journey-photo { transform: none; }
+}
+
+.garlic-journey-film { z-index: 0; }
+.garlic-journey-scrim { z-index: 1; }
+.garlic-journey-layout { z-index: 2; }
+.garlic-journey[data-compact="true"] { min-height: 0; }
+.garlic-journey[data-compact="true"] .garlic-journey-stage { position: relative; }
+.garlic-journey[data-compact="true"] .garlic-journey-scene { transition: opacity 180ms ease; }
+.garlic-journey-scene[data-scene="1"] { --vehicle-phase: clamp(0, calc(var(--journey-position) - 1), 1); }
+.journey-truck {
+  --drive: clamp(0, calc(var(--vehicle-phase) / .72), 1);
+  --travel-distance: 84;
+  transform: translate3d(calc(64% - 1% * var(--travel-distance) * var(--travel)), -50%, 0);
+}
+.journey-truck, .journey-delivery {
+  --travel: calc(var(--drive) * var(--drive) * (3 - 2 * var(--drive)));
+}
+.journey-vehicle-body { display: block; width: 100%; }
+/* Rotate the hub around the original tire center to keep the tire silhouette intact. */
+.journey-wheel {
+  position: absolute;
+  width: 12%;
+  translate: -42% -54%;
+  transform-origin: 42% 54%;
+  clip-path: circle(31% at 42% 54%);
+  rotate: calc(-360deg * var(--travel-distance) * var(--travel) / var(--tire-circumference));
+}
+.journey-wheel-front { left: 16.3%; top: 85.7%; --tire-circumference: 38; }
+.journey-wheel-rear { left: 64.4%; top: 87%; --tire-circumference: 42; }
+.journey-mall-arrival {
+  --vehicle-phase: clamp(0, calc(var(--journey-position) - 5), 1);
+  position: absolute;
+  inset: 0;
+  opacity: clamp(0, calc((.68 - var(--vehicle-phase)) / .24), 1);
+  pointer-events: none;
+}
+.journey-delivery {
+  --drive: clamp(0, calc(var(--vehicle-phase) / .5), 1);
+  --travel-distance: 165;
+  width: clamp(150px, 22vw, 330px);
+  left: 69%;
+  bottom: 22%;
+  transform: translate3d(calc(125% - 1% * var(--travel-distance) * var(--travel)), 0, 0);
+}
+@media (max-width: 767px) {
+  .journey-delivery { display: block; top: 38%; bottom: auto; left: 42%; width: 48%; }
+}
+
+/* Keep the control rail in frame at short desktop viewport heights. */
+@media (min-width: 768px) and (min-height: 640px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .garlic-journey-stage { height: 100svh; }
+  .garlic-journey-layout { height: 100%; min-height: 0; padding-top: clamp(90px, 14svh, 130px); }
+  .garlic-journey-copy { padding-bottom: clamp(18px, 6svh, 60px); }
+  .garlic-journey-title { font-size: clamp(3.1rem, min(6.5vw, 10.4svh), 6.75rem); }
+  .garlic-journey-stage:is([data-current="1"], [data-current="5"]) .garlic-journey-title {
+    font-size: clamp(2.85rem, min(5.6vw, 8.6svh), 5.35rem);
+  }
+}
+.garlic-journey-scrim {
+  background:
+    linear-gradient(180deg, #1524118c, #15241100 18%),
+    linear-gradient(0deg, #152411 1%, #152411ba 14%, #15241100 42%),
+    linear-gradient(90deg, #152411ed 1%, #152411be 32%, #15241130 67%, #1524110a 100%);
+}
+@media (max-width: 767px) {
+  .garlic-journey-scrim { background: linear-gradient(0deg, #152411 34%, #152411fc 43%, #1524119a 55%, #15241100 71%, #15241178 100%); }
+}
+
