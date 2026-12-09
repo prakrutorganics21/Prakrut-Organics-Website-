@@ -1053,35 +1053,12 @@ function InquiryFields({
   popup?: boolean;
 }) {
   const fieldPrefix = useId();
-  const [draft, setDraft] = useState("");
   const [submissionStatus, setSubmissionStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const draftStatus = useRef<HTMLDivElement>(null);
   const requiredMarker = popup ? "" : " *";
-
-  useEffect(() => {
-    if (popup && draft) draftStatus.current?.scrollIntoView({ block: "start" });
-  }, [draft, popup]);
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    const fields = [
-      ["Full name", "fullName"],
-      ["Company", "companyName"],
-      ["Phone", "mobile"],
-      ["Email", "email"],
-      ["Business type", "businessType"],
-      ["City and state", "cityState"],
-      ["Product", "product"],
-      ["Quantity (kg)", "quantityKg"],
-      ["Packaging", "packaging"],
-      ["Message", "message"],
-    ] as const;
-    setDraft(
-      fields
-        .map(([label, key]) => `${label}: ${String(data.get(key) ?? "").trim() || "—"}`)
-        .join("\n"),
-    );
     setSubmissionStatus("sending");
     try {
       await submitInquiryToWeb3Forms(data);
@@ -1095,7 +1072,6 @@ function InquiryFields({
       className="inquiry-form"
       onSubmit={submit}
       onChange={() => {
-        setDraft("");
         setSubmissionStatus("idle");
       }}
     >
@@ -1219,32 +1195,6 @@ function InquiryFields({
             />
           </div>
         </div>
-        {draft && (
-          <div className="form-status" role="status" ref={draftStatus}>
-            <Label htmlFor={`${fieldPrefix}-inquiry-draft`}>Inquiry draft</Label>
-            <Textarea id={`${fieldPrefix}-inquiry-draft`} readOnly value={draft} rows={6} />
-            {whatsappUrl && (
-              <a
-                className="text-link"
-                href={`${whatsappUrl}?text=${encodeURIComponent(draft)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open WhatsApp draft
-              </a>
-            )}
-            {business.email ? (
-              <a
-                className="text-link"
-                href={`mailto:${business.email}?subject=Garlic%20supply%20inquiry&body=${encodeURIComponent(draft)}`}
-              >
-                Open email draft
-              </a>
-            ) : (
-              !whatsappUrl && <p>Sending will be available once a business contact is confirmed.</p>
-            )}
-          </div>
-        )}
         {submissionStatus === "sent" && (
           <p className="form-status" role="status">Thank you — your inquiry has been sent.</p>
         )}
