@@ -162,15 +162,15 @@ function SiteFooter() {
         </div>
         <div className="footer-contact">
           <span className="eyebrow">Get in touch</span>
-          <address>Market Yard, Pune, Maharashtra 411037</address>
-          <a href={`tel:${business.phone}`}>{business.phone}</a>
-          <a href={`mailto:${business.email}`}>{business.email}</a>
+          <address><strong>Address:</strong> Market Yard, Pune, Maharashtra 411037</address>
+          <a href={`tel:${business.phone}`}><strong>Phone no.:</strong> {business.phone}</a>
+          <a href={`mailto:${business.email}`}><strong>Email:</strong> {business.email}</a>
           <a
             href="https://maps.google.com/?q=Market+Yard+Pune"
             target="_blank"
             rel="noreferrer"
           >
-            View map location ↗
+            <strong>Map:</strong> View map location ↗
           </a>
         </div>
       </div>
