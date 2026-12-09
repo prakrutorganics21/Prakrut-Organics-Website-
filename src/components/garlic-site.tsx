@@ -863,16 +863,18 @@ function ContactPage() {
   );
 }
 
+let inquiryShownOnPageLoad = false;
+
 function SiteInquiryPopup({ homepage }: { homepage: boolean }) {
   const [open, setOpen] = useState(false);
   const [whatsappFallback, setWhatsappFallback] = useState(false);
   const launcher = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (!homepage) return;
-    if (sessionStorage.getItem("prakrut-inquiry-popup")) return;
+    if (!homepage || inquiryShownOnPageLoad) return;
     const timer = window.setTimeout(() => {
-      sessionStorage.setItem("prakrut-inquiry-popup", "shown");
+      if (inquiryShownOnPageLoad) return;
+      inquiryShownOnPageLoad = true;
       setOpen(true);
     }, 1400);
     return () => window.clearTimeout(timer);
@@ -897,7 +899,7 @@ function SiteInquiryPopup({ homepage }: { homepage: boolean }) {
           className="floating-whatsapp"
           aria-label="WhatsApp inquiry"
           onClick={() => {
-            sessionStorage.setItem("prakrut-inquiry-popup", "shown");
+            inquiryShownOnPageLoad = true;
             setWhatsappFallback(true);
             setOpen(true);
           }}
